@@ -1,8 +1,11 @@
 # DCT_WIN — The STN-LABZ Developers Compression Tool for Windows
 
+**[STN-LABZ](https://www.stn-labz.com)**
+
+
 ![Language](https://img.shields.io/badge/Language-Go-blue)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D4)
-![Status](https://img.shields.io/badge/Status-Initial%20Development-orange)
+![Status](https://img.shields.io/badge/Status-Bench%20Testing-orange)
 ![License](https://img.shields.io/badge/License-TBD-lightgrey)
 ![Organization](https://img.shields.io/badge/Organization-STN--LABZ-darkgreen)
 
@@ -36,7 +39,7 @@ DCT_WIN is being developed to provide:
 - cryptographic artifact verification;
 - release manifest generation;
 - clear failure reporting;
-- minimal dependence on externally installed command-line utilities;
+- no external compression or hashing executables required for normal packaging;
 - optional artifact signing where configured and supported;
 - no dependency on external services for normal packaging operations.
 
@@ -44,15 +47,17 @@ Where practical, archive generation and hashing will be implemented directly in 
 
 ---
 
-## Planned Artifact Formats
+## Artifact Formats
 
-Initial compatibility targets include:
+DCT_WIN currently supports:
 
 - `.zip`
 - `.tar.gz`
-- `.tar.bz2` where supported by the selected implementation
+- `.tar.bz2`
 
-Artifact formats may be revised during qualification if a format introduces unnecessary external dependencies or undermines deterministic operation.
+ZIP, TAR, GZIP, and BZIP2 generation are handled in Go. DCT_WIN does not require Windows-native compression executables for these formats.
+
+`.tar.bz2` output is currently enabled with the `-bz2` option.
 
 ---
 
@@ -60,11 +65,13 @@ Artifact formats may be revised during qualification if a format introduces unne
 
 DCT_WIN will generate cryptographic verification data for release artifacts.
 
-Current targets:
+Current implementation:
 
 - MD5 for legacy compatibility where required;
 - SHA-1 for legacy compatibility where required;
 - SHA-256 as the primary artifact integrity hash.
+
+Hash generation is performed directly in Go and does not require external hashing utilities.
 
 Legacy hashes do not replace SHA-256.
 
@@ -129,7 +136,42 @@ The initial command-line model follows DCT:
 
 Expected options and defaults are documented in [CONFIGURATION.md](CONFIGURATION.md).
 
-The command interface may change while DCT_WIN remains in initial development.
+The command interface may change while DCT_WIN remains in development.
+
+To include BZIP2 output:
+
+```powershell
+.\dct_win.exe -src C:\path\to\project -bz2
+```
+
+---
+
+## Bench Test Status
+
+Initial Windows bench testing completed successfully on August 15, 2026.
+
+Validated behavior:
+
+- ZIP artifact generation — **PASS**
+- TAR.GZ artifact generation — **PASS**
+- MD5 generation — **PASS**
+- SHA-1 generation — **PASS**
+- SHA-256 generation — **PASS**
+- release manifest generation — **PASS**
+- source handling — **PASS**
+- pure-Go TAR.BZ2 generation using `-bz2` — **PASS**
+- TAR.BZ2 hash generation — **PASS**
+- normal packaging without external compression/hash executables — **PASS**
+
+Observed BZIP2 bench artifact:
+
+```text
+9b1e502370b230caf4cc097e7a9e78b1  digit.tar.bz2
+```
+
+The value above is the MD5 generated during the successful BZIP2 bench run and is recorded as test evidence, not as a fixed expected hash for future builds.
+
+Optional GPG signing remains separate from the core packaging path.
 
 ---
 
@@ -162,9 +204,9 @@ DCT_WIN follows STN-LABZ engineering principles:
 
 ## Status
 
-**Initial Development**
+**Bench Testing**
 
-DCT_WIN is not yet qualified for production release packaging.
+DCT_WIN has completed its initial Windows packaging bench test but is not yet qualified for production release packaging.
 
 Behavior documented as planned or targeted remains subject to implementation, testing, and qualification.
 
@@ -174,5 +216,5 @@ Behavior documented as planned or targeted remains subject to implementation, te
 
 DCT_WIN is an STN-LABZ project.
 
-**[STN-LABZ])https://www.stn-labz.com)**  
+**STN-LABZ**  
 *Engineering systems worthy of trust when trust matters most.*
