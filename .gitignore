@@ -1,0 +1,36 @@
+# DCT_WIN build output
+dct_win.exe
+*.exe
+*.test
+*.out
+
+# Go
+/vendor/
+go.work
+
+# DCT_WIN generated output
+/publish/
+/projects/
+
+# Temporary packaging artifacts
+*.tar
+*.tar.gz
+*.tar.bz2
+*.zip
+*.asc
+
+# IDE / editor
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*~
