@@ -174,5 +174,5 @@ Behavior documented as planned or targeted remains subject to implementation, te
 
 DCT_WIN is an STN-LABZ project.
 
-**STN-LABZ**  
+**[STN-LABZ])https://www.stn-labz.com)**  
 *Engineering systems worthy of trust when trust matters most.*
