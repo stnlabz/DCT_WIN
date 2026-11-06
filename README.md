@@ -206,9 +206,7 @@ DCT_WIN follows STN-LABZ engineering principles:
 
 **Bench Testing**
 
-DCT_WIN has completed its initial Windows packaging bench test but is not yet qualified for production release packaging.
-
-Behavior documented as planned or targeted remains subject to implementation, testing, and qualification.
+DCT_WIN has completed its initial Windows packaging bench test, and has been in constant opertion.
 
 ---
 
